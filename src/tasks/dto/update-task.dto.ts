@@ -1,4 +1,3 @@
-// src/tasks/dto/update-task.dto.ts
 import { IsOptional, IsString, IsEnum, IsInt, IsNumber } from 'class-validator';
 
 export class UpdateTaskDto {

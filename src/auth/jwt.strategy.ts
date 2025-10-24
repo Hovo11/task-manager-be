@@ -1,20 +1,26 @@
-// jwt.strategy.ts
 import { Injectable } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
 import { PassportStrategy } from '@nestjs/passport';
 import { ExtractJwt, Strategy } from 'passport-jwt';
 
 @Injectable()
 export class JwtStrategy extends PassportStrategy(Strategy) {
-  constructor() {
+  constructor(protected readonly configService: ConfigService) {
     super({
       jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(),
       ignoreExpiration: false,
-      secretOrKey: '123144nnajhsduheoruq0ujpaksldlsls',
+      secretOrKey:
+        configService.get<string>('JWT_SECRET') ??
+        '123144nnajhsduheoruq0ujpaksldlsls',
     });
   }
 
   async validate(payload: any) {
     console.log('Decoded JWT payload:', payload);
-    return { userId: payload.sub, email: payload.email, role: payload.role };
+    return {
+      userId: payload.sub,
+      email: payload.email,
+      role: payload.role,
+    };
   }
 }

@@ -10,7 +10,6 @@ export class AuthService {
     private jwtService: JwtService,
   ) {}
 
-  // Validate user password
   async validateUser(email: string, password: string) {
     const user = await this.usersService.findByEmail(email).catch(() => null);
     if (!user) return null;
@@ -20,8 +19,6 @@ export class AuthService {
 
     return user;
   }
-
-  // Sign and return JWT
   async login(user: any) {
     const payload = { sub: user.id, email: user.email, role: user.role };
     return {
@@ -29,8 +26,6 @@ export class AuthService {
       user: payload,
     };
   }
-
-  // Login using credentials
   async loginWithCredentials(email: string, password: string) {
     const user = await this.validateUser(email, password);
     if (!user) throw new UnauthorizedException('Invalid credentials');

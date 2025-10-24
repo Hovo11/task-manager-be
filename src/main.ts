@@ -17,6 +17,5 @@ async function bootstrap(): Promise<void> {
     credentials: true,
   });
   await app.listen(3000);
-  console.log(`running http://localhost:3000`);
 }
 bootstrap();

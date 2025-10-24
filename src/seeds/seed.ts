@@ -4,7 +4,7 @@ import * as bcrypt from 'bcrypt';
 import { User, UserRole } from '../users/user.entity';
 import { Task } from '../tasks/task.entity';
 
-config(); // load .env
+config();
 
 const AppDataSource = new DataSource({
   type: 'mysql',
@@ -14,14 +14,13 @@ const AppDataSource = new DataSource({
   password: process.env.DB_PASS,
   database: process.env.DB_NAME,
   entities: [User, Task],
-  synchronize: true, // dev only
+  synchronize: true,
 });
 
 async function seed() {
   await AppDataSource.initialize();
 
   const userRepo = AppDataSource.getRepository(User);
-  // const taskRepo = AppDataSource.getRepository(Task);
 
   const userCount = await userRepo.count();
   if (userCount > 0) {
@@ -71,32 +70,6 @@ async function seed() {
   ]);
 
   await userRepo.save(users);
-
-  // const tasks = taskRepo.create([
-  //   {
-  //     title: 'Task 1',
-  //     description: 'First task',
-  //     status: 'todo',
-  //     user: users[2],
-  //     userId: users[2].id,
-  //   },
-  //   {
-  //     title: 'Task 2',
-  //     description: 'Second task',
-  //     status: 'in_progress',
-  //     user: users[3],
-  //     userId: users[3].id,
-  //   },
-  //   {
-  //     title: 'Task 3',
-  //     description: 'Third task',
-  //     status: 'done',
-  //     user: users[4],
-  //     userId: users[4].id,
-  //   },
-  // ]);
-
-  // await taskRepo.save(tasks);
 
   await AppDataSource.destroy();
 }
