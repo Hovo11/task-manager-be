@@ -11,10 +11,13 @@
 Download Redis from
 https://github.com/tporadowski/redis/releases .zip file
 Export in some folder
-in cmd run redis-server.exe
-after in another cmd run redis-cli.exe ping
+and after run redis-server.exe
+after in another cmd run *./redis-cli ping*
 You should do this for being able to use queue
+
 ---
+
+
 
 ```bash
 $ npm install
@@ -32,6 +35,18 @@ $ npm run start:dev
 # production mode
 $ npm run start:prod
 ```
+
+### Seed the Database
+
+To populate the database with default users and tasks, run:
+
+```bash
+npx ts-node --prefer-ts-exts src/seeds/seed.ts
+```
+### Login  Credentials
+
+- login: admin@example.com
+- password: admin123
 
 #  Task Manager Backend
 
